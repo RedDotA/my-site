@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>我的第一个网页</title>
+  <meta name="description" content="一个最小可上线的静态网页示例" />
+  <style>
+    :root { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial; }
+    body { margin: 0; line-height: 1.6; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 32px 18px; }
+    header { padding: 48px 0 18px; border-bottom: 1px solid #eee; }
+    h1 { margin: 0 0 10px; font-size: 34px; letter-spacing: .2px; }
+    .sub { margin: 0; color: #555; }
+    .card { margin-top: 18px; padding: 18px; border: 1px solid #eee; border-radius: 14px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; }
+    .ph { height: 110px; border-radius: 12px; background: #f3f4f6; display:flex; align-items:center; justify-content:center; color:#666; font-size: 14px; }
+    .btns { display:flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    a.btn { text-decoration:none; border:1px solid #111; padding:10px 12px; border-radius: 12px; color:#111; }
+    a.btn.primary { background:#111; color:#fff; }
+    footer { margin-top: 26px; color:#666; font-size: 13px; }
+    @media (max-width: 760px){ .grid { grid-template-columns: 1fr; } h1 { font-size: 28px; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>你好，我在搭建我的第一个网页</h1>
+      <p class="sub">静态站 · 单文件 · 今天上线。之后再逐步加内容与功能。</p>
+      <div class="btns">
+        <a class="btn primary" href="mailto:your@email.com">联系我</a>
+        <a class="btn" href="#" target="_blank" rel="noreferrer">我的社媒</a>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2 style="margin:0 0 8px;">我在做什么</h2>
+      <p style="margin:0;">
+        这里写一句话：你是谁 / 你做什么 / 解决谁的什么问题。
+      </p>
+    </section>
+
+    <section class="card">
+      <h2 style="margin:0 0 8px;">展示区</h2>
+      <p style="margin:0;color:#555;">先用占位图，后面替换成你的产品图/渲染图。</p>
+      <div class="grid">
+        <div class="ph">图片 1</div>
+        <div class="ph">图片 2</div>
+        <div class="ph">图片 3</div>
+      </div>
+    </section>
+
+    <footer>
+      <div>© <span id="y"></span> Your Name. All rights reserved.</div>
+    </footer>
+  </div>
+  <script>document.getElementById("y").textContent = new Date().getFullYear();</script>
+</body>
+</html>
