@@ -7,14 +7,13 @@
   <meta name="description" content="Glowing Disk is a collectible kinetic desk object inspired by high-performance brake systems." />
   <style>
     :root{
-      --bg:#050507;
-      --fg:#F3F4F6;
-      --muted:rgba(243,244,246,.7);
-      --glass:rgba(10,10,14,.55);
+      --bg:#06070A;
+      --fg:#ECEFF3;
+      --muted:rgba(236,239,243,.68);
+      --glass:rgba(10,12,16,.58);
       --border:rgba(255,255,255,.14);
-      --accent:#ff2d2d;         /* redline */
-      --accent2:#ff7a18;        /* heat */
-      --shadow:rgba(0,0,0,.45);
+      --accent:#E7E9EE;         /* restrained highlight */
+      --shadow:rgba(0,0,0,.5);
     }
     *{box-sizing:border-box}
     html,body{height:100%}
@@ -26,39 +25,29 @@
       -webkit-font-smoothing:antialiased;
       overflow-x:hidden;
     }
-    /* Fixed background video */
+
     .bg{
       position:fixed; inset:0;
       z-index:-2;
       overflow:hidden;
-      background: radial-gradient(1200px 600px at 50% 65%, rgba(255,45,45,.12), transparent 60%),
-                  radial-gradient(800px 400px at 50% 80%, rgba(255,122,24,.10), transparent 55%),
+      background: radial-gradient(900px 600px at 50% 80%, rgba(255,255,255,.06), transparent 60%),
                   #000;
     }
     .bg video{
       width:100%;
       height:100%;
       object-fit:cover;
-      filter: contrast(1.1) saturate(1.1) brightness(.78);
+      filter: grayscale(.15) contrast(1.1) brightness(.72);
       transform: scale(1.02);
     }
     .vignette{
       position:absolute; inset:0;
       background:
-        radial-gradient(1200px 800px at 50% 65%, rgba(0,0,0,.05), rgba(0,0,0,.65) 70%),
-        linear-gradient(to bottom, rgba(0,0,0,.75), rgba(0,0,0,.30) 40%, rgba(0,0,0,.80));
+        radial-gradient(1200px 800px at 50% 65%, rgba(0,0,0,.08), rgba(0,0,0,.72) 70%),
+        linear-gradient(to bottom, rgba(0,0,0,.78), rgba(0,0,0,.30) 40%, rgba(0,0,0,.86));
       pointer-events:none;
-    }
-    .grain{
-      position:absolute; inset:-20%;
-      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E");
-      mix-blend-mode:overlay;
-      opacity:.35;
-      pointer-events:none;
-      transform:rotate(2deg);
     }
 
-    /* Scroll scenes */
     .scroller{ position:relative; z-index:1; }
     .scene{
       min-height:100vh;
@@ -83,7 +72,7 @@
       padding:8px 12px;
       border-radius:999px;
       border:1px solid rgba(255,255,255,.14);
-      background: rgba(0,0,0,.25);
+      background: rgba(255,255,255,.06);
       color: var(--muted);
       font-size:12px;
       letter-spacing:.12em;
@@ -91,8 +80,9 @@
     }
     .dot{
       width:8px;height:8px;border-radius:50%;
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-      box-shadow: 0 0 18px rgba(255,45,45,.55);
+      background: var(--accent);
+      opacity:.9;
+      box-shadow: 0 0 18px rgba(255,255,255,.18);
     }
     h1{
       margin:14px 0 10px;
@@ -106,28 +96,17 @@
       font-size: clamp(14px, 3.9vw, 16px);
       line-height:1.55;
     }
-    .typewrap{
-      margin-top:14px;
-      font-size: clamp(14px, 4.1vw, 16px);
-      color: var(--fg);
-      line-height:1.55;
-    }
+    .typewrap{ margin-top:14px; font-size: clamp(14px, 4.1vw, 16px); line-height:1.55; }
     .cursor{
       display:inline-block;
       width:10px;
       margin-left:2px;
-      opacity:.9;
-      color: var(--accent);
-      animation: blink .9s infinite;
+      color: rgba(236,239,243,.85);
+      animation: blink .95s infinite;
     }
     @keyframes blink{ 0%,49%{opacity:1} 50%,100%{opacity:0} }
 
-    .form{
-      margin-top:16px;
-      display:flex;
-      gap:10px;
-      flex-wrap:wrap;
-    }
+    .form{ margin-top:16px; display:flex; gap:10px; flex-wrap:wrap; }
     input[type="email"]{
       flex: 1 1 220px;
       min-width: 0;
@@ -135,61 +114,46 @@
       padding: 0 14px;
       border-radius: 12px;
       border:1px solid rgba(255,255,255,.16);
-      background: rgba(0,0,0,.35);
+      background: rgba(0,0,0,.25);
       color: var(--fg);
       outline:none;
     }
-    input::placeholder{ color: rgba(243,244,246,.55); }
+    input::placeholder{ color: rgba(236,239,243,.55); }
     button{
       flex: 0 0 auto;
       height: 46px;
       padding: 0 14px;
-      border:0;
+      border:1px solid rgba(255,255,255,.18);
       border-radius: 12px;
-      color: #0b0b0f;
+      background: rgba(255,255,255,.10);
+      color: var(--fg);
       font-weight: 700;
       letter-spacing: .01em;
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-      box-shadow: 0 12px 32px rgba(255,45,45,.25);
       cursor:pointer;
     }
-    .fine{
-      margin-top:10px;
-      font-size: 12px;
-      color: rgba(243,244,246,.6);
-    }
+    .fine{ margin-top:10px; font-size: 12px; color: rgba(236,239,243,.55); }
 
-    /* Third section (content starts moving "over" the video) */
-    .content{
-      padding: 18px 18px 70px;
-    }
-    .content .card{
-      background: rgba(8,8,12,.78);
-    }
-    .grid{
-      margin-top:14px;
-      display:grid;
-      grid-template-columns: 1fr;
-      gap:12px;
-    }
+    .content{ padding: 18px 18px 70px; }
+    .content .card{ background: rgba(10,12,16,.78); }
+    .grid{ margin-top:14px; display:grid; grid-template-columns: 1fr; gap:12px; }
     .pill{
       padding:14px 14px;
       border:1px solid rgba(255,255,255,.12);
       border-radius:16px;
       background: rgba(255,255,255,.04);
     }
-    .pill strong{ display:block; margin-bottom:6px; }
+    .pill strong{ display:block; margin-bottom:6px; letter-spacing:.06em; }
     .hint{
       position:fixed;
       left:50%;
       bottom:14px;
       transform:translateX(-50%);
       font-size:12px;
-      color: rgba(243,244,246,.55);
+      color: rgba(236,239,243,.55);
       padding:8px 12px;
       border-radius:999px;
       border:1px solid rgba(255,255,255,.12);
-      background: rgba(0,0,0,.25);
+      background: rgba(0,0,0,.22);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       z-index:2;
@@ -199,18 +163,15 @@
 <body>
   <div class="bg" aria-hidden="true">
     <video autoplay muted playsinline loop preload="metadata">
-      <!-- Replace with your own: assets/video/hero.mp4 -->
       <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
     </video>
     <div class="vignette"></div>
-    <div class="grain"></div>
   </div>
 
   <div class="hint">Scroll ↓</div>
 
   <main class="scroller">
-    <!-- Scene 1: Typewriter -->
-    <section class="scene" id="scene1">
+    <section class="scene">
       <div class="card">
         <span class="tag"><span class="dot"></span> Founder batch • limited release</span>
         <h1>Glowing Disk</h1>
@@ -220,12 +181,11 @@
       </div>
     </section>
 
-    <!-- Scene 2: Waitlist -->
-    <section class="scene" id="scene2">
+    <section class="scene">
       <div class="card">
         <span class="tag"><span class="dot"></span> get early access</span>
         <h1>Join the Waitlist</h1>
-        <p>Be first to know when Batch #1 opens.</p>
+        <p>We’ll email you when Batch #1 opens.</p>
 
         <form class="form" onsubmit="event.preventDefault(); alert('Thanks! (demo)');">
           <input type="email" required placeholder="you@example.com" />
@@ -236,14 +196,13 @@
       </div>
     </section>
 
-    <!-- Scene 3: Content -->
-    <section class="content" id="scene3">
+    <section class="content">
       <div class="card">
-        <h1>Pure motion. Red-hot light.</h1>
-        <p>Short, punchy sections. Replace this with product shots / clips later.</p>
+        <h1>Designed to glow. Built to move.</h1>
+        <p>Keep it minimal. Add your real clips and product frames here later.</p>
         <div class="grid">
           <div class="pill"><strong>ROTATE</strong><span style="color:var(--muted)">Kinetic presence on your desk.</span></div>
-          <div class="pill"><strong>HEAT</strong><span style="color:var(--muted)">Red-hot glow inspired by real brake systems.</span></div>
+          <div class="pill"><strong>HEAT</strong><span style="color:var(--muted)">Subtle glow, high tension.</span></div>
           <div class="pill"><strong>MECHANICAL</strong><span style="color:var(--muted)">Industrial form, collectible feel.</span></div>
         </div>
       </div>
@@ -251,7 +210,6 @@
   </main>
 
   <script>
-    // Typewriter
     const text = "Glowing Disk is a collectible kinetic desk object inspired by high-performance brake systems —\\ncreated for car culture enthusiasts and industrial design lovers.";
     const el = document.getElementById("typeText");
     let i = 0;
@@ -262,10 +220,8 @@
       el.innerHTML += (ch === "\\n") ? "<br>" : ch.replace(/</g,"&lt;").replace(/>/g,"&gt;");
       setTimeout(tick, ch === "\\n" ? 280 : 22);
     }
-    // slight delay to feel intentional
     setTimeout(tick, 450);
 
-    // Hide scroll hint after user scrolls a bit
     const hint = document.querySelector(".hint");
     window.addEventListener("scroll", () => {
       if(window.scrollY > 40) hint.style.display = "none";
