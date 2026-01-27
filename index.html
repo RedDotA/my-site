@@ -1,791 +1,275 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <meta name="theme-color" content="#0b0f17" />
-  <title>品牌名｜产品名 - 高端产品落地页</title>
-  <meta name="description" content="一句话价值主张：为谁解决什么问题，带来什么体验。" />
-
-  <!-- Open Graph -->
-  <meta property="og:title" content="品牌名｜产品名" />
-  <meta property="og:description" content="一句话价值主张：为谁解决什么问题，带来什么体验。" />
-  <meta property="og:type" content="website" />
-  <meta property="og:image" content="images/og.jpg" />
-
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Glowing Disk — Waitlist</title>
+  <meta name="description" content="Glowing Disk is a collectible kinetic desk object inspired by high-performance brake systems." />
   <style>
-    /* ============ Design Tokens ============ */
     :root{
-      --bg: #0b0f17;
-      --bg2:#0f1625;
-      --card:#0f1729;
-      --text:#e7ecf7;
-      --muted:#a7b0c3;
-      --line: rgba(255,255,255,.10);
-      --shadow: 0 20px 60px rgba(0,0,0,.45);
-
-      --accent:#d6b46a; /* 金色点缀：可改成你的品牌色 */
-      --accent2:#7dd3fc; /* 次级点缀，可不用 */
-      --radius: 18px;
-      --radius2: 24px;
-
-      --max: 1120px;
-      --pad: 18px;
-
-      --h1: clamp(30px, 4vw, 52px);
-      --h2: clamp(20px, 2.2vw, 30px);
-      --h3: 16px;
-      --p: 15px;
+      --bg:#050507;
+      --fg:#F3F4F6;
+      --muted:rgba(243,244,246,.7);
+      --glass:rgba(10,10,14,.55);
+      --border:rgba(255,255,255,.14);
+      --accent:#ff2d2d;         /* redline */
+      --accent2:#ff7a18;        /* heat */
+      --shadow:rgba(0,0,0,.45);
     }
-
-    /* ============ Base ============ */
     *{box-sizing:border-box}
     html,body{height:100%}
     body{
       margin:0;
-      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "PingFang SC","Hiragino Sans GB","Microsoft YaHei", Arial;
-      color: var(--text);
-      background: radial-gradient(1200px 600px at 20% -10%, rgba(214,180,106,.25), transparent 55%),
-                  radial-gradient(900px 450px at 80% 10%, rgba(125,211,252,.18), transparent 55%),
-                  linear-gradient(180deg, var(--bg), #070a11 70%);
-      line-height:1.6;
-      letter-spacing:.2px;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      background:var(--bg);
+      color:var(--fg);
+      -webkit-font-smoothing:antialiased;
+      overflow-x:hidden;
     }
-    a{color:inherit}
-    .wrap{max-width:var(--max); margin:0 auto; padding:0 var(--pad);}
-    .muted{color:var(--muted)}
-    .pill{
-      display:inline-flex; align-items:center; gap:8px;
-      padding:8px 12px; border:1px solid var(--line);
-      border-radius:999px; background: rgba(255,255,255,.03);
-      backdrop-filter: blur(8px);
-      font-size:13px; color: var(--muted);
+    /* Fixed background video */
+    .bg{
+      position:fixed; inset:0;
+      z-index:-2;
+      overflow:hidden;
+      background: radial-gradient(1200px 600px at 50% 65%, rgba(255,45,45,.12), transparent 60%),
+                  radial-gradient(800px 400px at 50% 80%, rgba(255,122,24,.10), transparent 55%),
+                  #000;
+    }
+    .bg video{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      filter: contrast(1.1) saturate(1.1) brightness(.78);
+      transform: scale(1.02);
+    }
+    .vignette{
+      position:absolute; inset:0;
+      background:
+        radial-gradient(1200px 800px at 50% 65%, rgba(0,0,0,.05), rgba(0,0,0,.65) 70%),
+        linear-gradient(to bottom, rgba(0,0,0,.75), rgba(0,0,0,.30) 40%, rgba(0,0,0,.80));
+      pointer-events:none;
+    }
+    .grain{
+      position:absolute; inset:-20%;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E");
+      mix-blend-mode:overlay;
+      opacity:.35;
+      pointer-events:none;
+      transform:rotate(2deg);
+    }
+
+    /* Scroll scenes */
+    .scroller{ position:relative; z-index:1; }
+    .scene{
+      min-height:100vh;
+      display:flex;
+      align-items:flex-end;
+      padding: clamp(18px, 3.5vw, 28px);
+    }
+    .card{
+      width:min(720px, 100%);
+      padding: clamp(18px, 4vw, 26px);
+      border:1px solid var(--border);
+      border-radius: 18px;
+      background: var(--glass);
+      box-shadow: 0 18px 60px var(--shadow);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .tag{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:8px 12px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.25);
+      color: var(--muted);
+      font-size:12px;
+      letter-spacing:.12em;
+      text-transform:uppercase;
     }
     .dot{
-      width:8px; height:8px; border-radius:99px; background: var(--accent);
-      box-shadow: 0 0 0 4px rgba(214,180,106,.15);
+      width:8px;height:8px;border-radius:50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 0 18px rgba(255,45,45,.55);
+    }
+    h1{
+      margin:14px 0 10px;
+      font-size: clamp(22px, 6vw, 34px);
+      line-height:1.1;
+      letter-spacing:-.02em;
+    }
+    p{
+      margin:0;
+      color: var(--muted);
+      font-size: clamp(14px, 3.9vw, 16px);
+      line-height:1.55;
+    }
+    .typewrap{
+      margin-top:14px;
+      font-size: clamp(14px, 4.1vw, 16px);
+      color: var(--fg);
+      line-height:1.55;
+    }
+    .cursor{
+      display:inline-block;
+      width:10px;
+      margin-left:2px;
+      opacity:.9;
+      color: var(--accent);
+      animation: blink .9s infinite;
+    }
+    @keyframes blink{ 0%,49%{opacity:1} 50%,100%{opacity:0} }
+
+    .form{
+      margin-top:16px;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    input[type="email"]{
+      flex: 1 1 220px;
+      min-width: 0;
+      height: 46px;
+      padding: 0 14px;
+      border-radius: 12px;
+      border:1px solid rgba(255,255,255,.16);
+      background: rgba(0,0,0,.35);
+      color: var(--fg);
+      outline:none;
+    }
+    input::placeholder{ color: rgba(243,244,246,.55); }
+    button{
+      flex: 0 0 auto;
+      height: 46px;
+      padding: 0 14px;
+      border:0;
+      border-radius: 12px;
+      color: #0b0b0f;
+      font-weight: 700;
+      letter-spacing: .01em;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 12px 32px rgba(255,45,45,.25);
+      cursor:pointer;
+    }
+    .fine{
+      margin-top:10px;
+      font-size: 12px;
+      color: rgba(243,244,246,.6);
     }
 
-    /* ============ Top Nav ============ */
-    .topbar{
-      position:sticky; top:0; z-index:30;
-      border-bottom:1px solid var(--line);
-      background: rgba(11,15,23,.62);
-      backdrop-filter: blur(10px);
+    /* Third section (content starts moving "over" the video) */
+    .content{
+      padding: 18px 18px 70px;
     }
-    .topbar .row{
-      display:flex; align-items:center; justify-content:space-between;
-      padding:12px 0;
+    .content .card{
+      background: rgba(8,8,12,.78);
+    }
+    .grid{
+      margin-top:14px;
+      display:grid;
+      grid-template-columns: 1fr;
       gap:12px;
     }
-    .brand{
-      display:flex; align-items:center; gap:10px; text-decoration:none;
-      min-width: 220px;
+    .pill{
+      padding:14px 14px;
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:16px;
+      background: rgba(255,255,255,.04);
     }
-    .logo{
-      width:34px; height:34px; border-radius:12px;
-      background:
-        radial-gradient(12px 12px at 30% 30%, rgba(214,180,106,.8), transparent 60%),
-        radial-gradient(12px 12px at 70% 70%, rgba(125,211,252,.55), transparent 60%),
-        linear-gradient(135deg, rgba(255,255,255,.08), rgba(255,255,255,.02));
-      border:1px solid rgba(255,255,255,.14);
-      box-shadow: 0 10px 25px rgba(0,0,0,.25);
-    }
-    .brand strong{font-size:14px; letter-spacing:.6px}
-    .brand span{display:block; font-size:12px; color:var(--muted); margin-top:1px}
-
-    .nav{
-      display:flex; gap:14px; flex-wrap:wrap; justify-content:center;
-    }
-    .nav a{
-      font-size:13px; text-decoration:none; color:var(--muted);
-      padding:8px 10px; border-radius:12px;
-      border: 1px solid transparent;
-    }
-    .nav a:hover{color:var(--text); border-color: var(--line); background: rgba(255,255,255,.03)}
-    .nav a.active{color: var(--text); border-color: rgba(214,180,106,.35); background: rgba(214,180,106,.08)}
-    .actions{display:flex; gap:10px; align-items:center; justify-content:flex-end; min-width:220px;}
-    .btn{
-      display:inline-flex; align-items:center; justify-content:center; gap:10px;
-      padding:10px 12px; border-radius:14px; text-decoration:none;
-      border:1px solid var(--line);
-      background: rgba(255,255,255,.03);
-      color: var(--text);
-      font-size:13px;
-      transition: transform .08s ease, border-color .2s ease, background .2s ease;
-      user-select:none;
-      white-space:nowrap;
-    }
-    .btn:hover{border-color: rgba(255,255,255,.22); background: rgba(255,255,255,.06)}
-    .btn:active{transform: translateY(1px)}
-    .btn.primary{
-      border-color: rgba(214,180,106,.45);
-      background: linear-gradient(180deg, rgba(214,180,106,.26), rgba(214,180,106,.10));
-      box-shadow: 0 18px 50px rgba(214,180,106,.12);
-    }
-    .btn.primary:hover{border-color: rgba(214,180,106,.70)}
-    .btn .ic{width:16px;height:16px; display:inline-block; opacity:.9}
-    .btn.small{padding:8px 10px; border-radius:12px}
-
-    /* ============ Hero ============ */
-    header.hero{padding:44px 0 18px}
-    .hero-grid{
-      display:grid; gap:18px;
-      grid-template-columns: 1.15fr .85fr;
-      align-items:stretch;
-    }
-    .hero h1{margin:12px 0 10px; font-size: var(--h1); line-height:1.15; letter-spacing:.4px}
-    .hero p{margin:0; font-size: var(--p); color: var(--muted); max-width: 56ch}
-    .hero .cta{margin-top:18px; display:flex; gap:10px; flex-wrap:wrap}
-    .hero .kpis{margin-top:18px; display:flex; gap:12px; flex-wrap:wrap}
-    .kpi{
-      padding:10px 12px; border-radius: 16px; border:1px solid var(--line);
-      background: rgba(255,255,255,.03);
-      min-width: 160px;
-    }
-    .kpi strong{display:block; font-size:14px}
-    .kpi span{display:block; font-size:12px; color:var(--muted); margin-top:2px}
-
-    .hero-card{
-      border:1px solid var(--line);
-      border-radius: var(--radius2);
-      background:
-        radial-gradient(400px 180px at 50% 20%, rgba(214,180,106,.22), transparent 60%),
-        linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
-      box-shadow: var(--shadow);
-      overflow:hidden;
-      position:relative;
-    }
-    .hero-media{
-      aspect-ratio: 4 / 3;
-      background: linear-gradient(135deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
-      display:flex; align-items:center; justify-content:center;
-      border-bottom:1px solid var(--line);
-    }
-    .hero-media img{
-      width:100%; height:100%; object-fit:cover; display:block;
-      filter: saturate(1.05) contrast(1.05);
-    }
-    .hero-card .meta{
-      padding:14px;
-      display:flex; align-items:flex-start; justify-content:space-between; gap:12px;
-    }
-    .meta .tag{
-      display:inline-flex; gap:8px; align-items:center; font-size:12px; color:var(--muted);
-      padding:8px 10px; border:1px solid var(--line); border-radius:999px; background: rgba(255,255,255,.03);
-    }
-    .meta .price{ text-align:right; }
-    .price strong{display:block; font-size:14px}
-    .price span{display:block; font-size:12px; color:var(--muted)}
-
-    /* ============ Sections ============ */
-    section{padding:26px 0}
-    .sec-head{
-      display:flex; align-items:flex-end; justify-content:space-between; gap:14px; flex-wrap:wrap;
-      margin-bottom: 12px;
-    }
-    .sec-head h2{margin:0; font-size: var(--h2)}
-    .sec-head p{margin:0; color:var(--muted); font-size: var(--p); max-width: 70ch}
-
-    .grid-3{display:grid; grid-template-columns: repeat(3, 1fr); gap:14px}
-    .grid-2{display:grid; grid-template-columns: repeat(2, 1fr); gap:14px}
-    .card{
-      border:1px solid var(--line);
-      border-radius: var(--radius);
-      background: rgba(255,255,255,.03);
-      padding:16px;
-    }
-    .card h3{margin:0 0 6px; font-size: 15px}
-    .card p{margin:0; color:var(--muted); font-size: var(--p)}
-
-    /* ============ Proof ============ */
-    .proof{
-      display:flex; gap:10px; flex-wrap:wrap;
-    }
-    .proof .badge{
-      padding:10px 12px;
-      border-radius: 16px;
-      border:1px solid var(--line);
-      background: rgba(255,255,255,.03);
-      color: var(--muted);
-      font-size: 13px;
-    }
-    .badge strong{color:var(--text); font-weight:600}
-
-    /* ============ Gallery ============ */
-    .gallery{display:grid; grid-template-columns: repeat(12, 1fr); gap:12px}
-    .shot{
-      border:1px solid var(--line);
-      border-radius: 18px;
-      overflow:hidden;
-      background: rgba(255,255,255,.02);
-      cursor:pointer;
-      position:relative;
-      min-height: 160px;
-    }
-    .shot img{width:100%; height:100%; object-fit:cover; display:block; transition: transform .25s ease}
-    .shot:hover img{transform: scale(1.02)}
-    .shot .cap{
-      position:absolute; left:10px; bottom:10px;
-      font-size:12px; color: rgba(255,255,255,.86);
-      background: rgba(0,0,0,.35);
-      border:1px solid rgba(255,255,255,.18);
-      padding:6px 8px;
-      border-radius: 999px;
-      backdrop-filter: blur(8px);
-    }
-    .shot.s1{grid-column: span 7}
-    .shot.s2{grid-column: span 5}
-    .shot.s3{grid-column: span 4}
-    .shot.s4{grid-column: span 4}
-    .shot.s5{grid-column: span 4}
-
-    /* ============ Specs / Compare ============ */
-    .specs{
-      display:grid; grid-template-columns: 1fr; gap:10px;
-    }
-    .spec{
-      display:flex; justify-content:space-between; gap:12px; align-items:flex-start;
-      padding:12px 14px;
-      border:1px solid var(--line);
-      border-radius: 16px;
-      background: rgba(255,255,255,.02);
-    }
-    .spec span{color:var(--muted)}
-    .spec strong{font-weight:600}
-
-    .compare{
-      border:1px solid var(--line);
-      border-radius: var(--radius);
-      overflow:hidden;
-      background: rgba(255,255,255,.02);
-    }
-    table{width:100%; border-collapse:collapse; font-size: 14px}
-    th,td{padding:12px 12px; border-bottom:1px solid var(--line); text-align:left}
-    th{color:var(--muted); font-weight:600; background: rgba(255,255,255,.03)}
-    tr:last-child td{border-bottom:none}
-    td.ok{color:#bfe3c4}
-    td.no{color:#f6b5b5}
-
-    /* ============ FAQ ============ */
-    .faq{
-      border:1px solid var(--line);
-      border-radius: var(--radius);
-      overflow:hidden;
-      background: rgba(255,255,255,.02);
-    }
-    details{padding:14px 16px; border-bottom:1px solid var(--line)}
-    details:last-child{border-bottom:none}
-    summary{
-      cursor:pointer;
-      list-style:none;
-      display:flex; align-items:center; justify-content:space-between; gap:12px;
-      font-weight:600;
-    }
-    summary::-webkit-details-marker{display:none}
-    details p{margin:10px 0 0; color:var(--muted); font-size: var(--p)}
-    .chev{transition: transform .2s ease; opacity:.85}
-    details[open] .chev{transform: rotate(180deg)}
-
-    /* ============ CTA Band ============ */
-    .cta-band{
-      border:1px solid rgba(214,180,106,.35);
-      border-radius: 28px;
-      background:
-        radial-gradient(900px 260px at 20% 0%, rgba(214,180,106,.25), transparent 60%),
-        radial-gradient(900px 260px at 80% 100%, rgba(125,211,252,.12), transparent 60%),
-        rgba(255,255,255,.03);
-      padding:18px;
-      display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;
-      box-shadow: 0 25px 80px rgba(214,180,106,.10);
-    }
-    .cta-band h2{margin:0; font-size: clamp(18px, 2vw, 24px)}
-    .cta-band p{margin:6px 0 0; color:var(--muted); font-size: var(--p)}
-
-    /* ============ Footer ============ */
-    footer{padding:30px 0 46px; color:var(--muted); font-size: 13px}
-    footer .foot{
-      display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
-      padding-top:16px; border-top:1px solid var(--line);
-    }
-
-    /* ============ Modal (Lightbox) ============ */
-    .modal{
-      position:fixed; inset:0; z-index:60;
-      display:none;
-      background: rgba(0,0,0,.70);
-      backdrop-filter: blur(6px);
-      align-items:center; justify-content:center;
-      padding: 18px;
-    }
-    .modal.show{display:flex}
-    .modal .box{
-      width:min(1000px, 96vw);
-      border-radius: 22px;
-      overflow:hidden;
-      border:1px solid rgba(255,255,255,.18);
-      background: #0b0f17;
-      box-shadow: 0 35px 120px rgba(0,0,0,.55);
-      position:relative;
-    }
-    .modal img{width:100%; height:auto; display:block}
-    .modal .close{
-      position:absolute; top:10px; right:10px;
-      padding:8px 10px; border-radius: 14px;
-      border:1px solid rgba(255,255,255,.22);
-      background: rgba(0,0,0,.35);
-      color: var(--text);
-      cursor:pointer;
-      font-size: 13px;
-    }
-
-    /* ============ Responsive ============ */
-    @media (max-width: 980px){
-      .hero-grid{grid-template-columns: 1fr}
-      .actions{min-width:auto}
-      .brand{min-width:auto}
-    }
-    @media (max-width: 760px){
-      .grid-3, .grid-2{grid-template-columns: 1fr}
-      .shot.s1,.shot.s2,.shot.s3,.shot.s4,.shot.s5{grid-column: span 12}
-      .nav{display:none}
+    .pill strong{ display:block; margin-bottom:6px; }
+    .hint{
+      position:fixed;
+      left:50%;
+      bottom:14px;
+      transform:translateX(-50%);
+      font-size:12px;
+      color: rgba(243,244,246,.55);
+      padding:8px 12px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.25);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      z-index:2;
     }
   </style>
 </head>
-
 <body>
-  <!-- Top Bar -->
-  <div class="topbar">
-    <div class="wrap">
-      <div class="row">
-        <a class="brand" href="#top">
-          <div class="logo" aria-hidden="true"></div>
-          <div>
-            <strong>品牌名 Brand</strong>
-            <span>产品落地页 · 静态站</span>
-          </div>
-        </a>
-
-        <nav class="nav" aria-label="站点导航">
-          <a href="#features">卖点</a>
-          <a href="#gallery">图集</a>
-          <a href="#specs">规格</a>
-          <a href="#compare">对比</a>
-          <a href="#faq">FAQ</a>
-        </nav>
-
-        <div class="actions">
-          <a class="btn small" href="#cta">
-            <span class="ic" aria-hidden="true">↘</span> 获取报价/预定
-          </a>
-          <a class="btn primary" href="mailto:your@email.com?subject=产品咨询&body=你好，我想咨询：">
-            <span class="ic" aria-hidden="true">✉</span> 联系我
-          </a>
-        </div>
-      </div>
-    </div>
+  <div class="bg" aria-hidden="true">
+    <video autoplay muted playsinline loop preload="metadata">
+      <!-- Replace with your own: assets/video/hero.mp4 -->
+      <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
+    </video>
+    <div class="vignette"></div>
+    <div class="grain"></div>
   </div>
 
-  <!-- Hero -->
-  <header id="top" class="hero">
-    <div class="wrap">
-      <div class="hero-grid">
-        <div>
-          <div class="pill"><span class="dot"></span> Limited / Founder Edition（可选）</div>
-          <h1>一句话价值主张：把“质感与设计”做成你桌面上最稳定的存在</h1>
-          <p>
-            用两句话讲清楚：为谁（目标用户）提供什么（产品/解决方案），带来什么结果（体验/收益）。
-            你可以把这段写得更具体，例如：金属质感、结构可动、精工细节、收藏属性、礼品属性等。
-          </p>
+  <div class="hint">Scroll ↓</div>
 
-          <div class="cta">
-            <a class="btn primary" href="#cta"><span class="ic" aria-hidden="true">⚡</span> 立即咨询 / 预定</a>
-            <a class="btn" href="#gallery"><span class="ic" aria-hidden="true">▦</span> 查看细节图集</a>
-            <button class="btn" id="copyLinkBtn" type="button"><span class="ic" aria-hidden="true">⧉</span> 复制页面链接</button>
-          </div>
-
-          <div class="kpis">
-            <div class="kpi">
-              <strong>核心卖点 1</strong>
-              <span>一句话解释（例如：金属质感 / 高精度细节）</span>
-            </div>
-            <div class="kpi">
-              <strong>核心卖点 2</strong>
-              <span>一句话解释（例如：结构可动 / 可展示可把玩）</span>
-            </div>
-            <div class="kpi">
-              <strong>核心卖点 3</strong>
-              <span>一句话解释（例如：限量编号 / 纪念属性）</span>
-            </div>
-          </div>
-
-          <div style="margin-top:14px" class="proof">
-            <div class="badge"><strong>工艺</strong> SLA / CNC / 注塑（填你的）</div>
-            <div class="badge"><strong>材质</strong> 金属 / 树脂 / 复合材料（填你的）</div>
-            <div class="badge"><strong>交付</strong> 现货 / 预售 / 定制（填你的）</div>
-          </div>
-        </div>
-
-        <div class="hero-card">
-          <div class="hero-media">
-            <!-- 把 images/hero.jpg 换成你的主视觉图 -->
-            <img src="images/hero.jpg" alt="产品主视觉" onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=&quot;color:var(--muted);font-size:13px;padding:24px;text-align:center&quot;>这里放主视觉图：images/hero.jpg<br/>（先上传图片到仓库 images/ 目录）</div>';">
-          </div>
-          <div class="meta">
-            <div>
-              <div class="tag"><span class="dot"></span> 适用场景：桌面 / 展示 / 礼品</div>
-              <div style="margin-top:10px;color:var(--muted);font-size:13px">
-                30 字补充：强调稀缺点或体验点，例如“开箱仪式感”“桌面氛围提升”“收藏编号”等。
-              </div>
-            </div>
-            <div class="price">
-              <strong>价格：$XXX 起</strong>
-              <span>或“咨询报价 / 分版本定价”</span>
-            </div>
-          </div>
+  <main class="scroller">
+    <!-- Scene 1: Typewriter -->
+    <section class="scene" id="scene1">
+      <div class="card">
+        <span class="tag"><span class="dot"></span> Founder batch • limited release</span>
+        <h1>Glowing Disk</h1>
+        <div class="typewrap">
+          <span id="typeText"></span><span class="cursor">▍</span>
         </div>
       </div>
+    </section>
 
-      <!-- Social proof / trust row -->
-      <section style="padding:18px 0 0">
-        <div class="card" style="display:flex; gap:12px; align-items:flex-start; justify-content:space-between; flex-wrap:wrap">
-          <div>
-            <h3 style="margin:0 0 6px;">为什么值得信任</h3>
-            <p style="margin:0" class="muted">
-              放 1–2 条可验证的事实：比如迭代天数、打样次数、关键零部件来源、工艺标准、质检方式等。
-            </p>
-          </div>
-          <div class="proof">
-            <div class="badge"><strong>迭代</strong> 62 天（示例）</div>
-            <div class="badge"><strong>打样</strong> N 轮（示例）</div>
-            <div class="badge"><strong>编号</strong> 1/XXX（示例）</div>
-          </div>
-        </div>
-      </section>
-    </div>
-  </header>
+    <!-- Scene 2: Waitlist -->
+    <section class="scene" id="scene2">
+      <div class="card">
+        <span class="tag"><span class="dot"></span> get early access</span>
+        <h1>Join the Waitlist</h1>
+        <p>Be first to know when Batch #1 opens.</p>
 
-  <!-- Features -->
-  <section id="features">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <h2>三段式卖点：让用户在 15 秒内理解你的“高级感”</h2>
-          <p>高端落地页的关键不是堆参数，而是把“工艺—体验—稀缺性”按顺序讲清楚。</p>
+        <form class="form" onsubmit="event.preventDefault(); alert('Thanks! (demo)');">
+          <input type="email" required placeholder="you@example.com" />
+          <button type="submit">Join</button>
+        </form>
+
+        <div class="fine">A collectible kinetic desk object — not a mass-market gadget.</div>
+      </div>
+    </section>
+
+    <!-- Scene 3: Content -->
+    <section class="content" id="scene3">
+      <div class="card">
+        <h1>Pure motion. Red-hot light.</h1>
+        <p>Short, punchy sections. Replace this with product shots / clips later.</p>
+        <div class="grid">
+          <div class="pill"><strong>ROTATE</strong><span style="color:var(--muted)">Kinetic presence on your desk.</span></div>
+          <div class="pill"><strong>HEAT</strong><span style="color:var(--muted)">Red-hot glow inspired by real brake systems.</span></div>
+          <div class="pill"><strong>MECHANICAL</strong><span style="color:var(--muted)">Industrial form, collectible feel.</span></div>
         </div>
       </div>
-
-      <div class="grid-3">
-        <div class="card">
-          <h3>工艺与材质：第一眼的可信度</h3>
-          <p>写出你最强的工艺事实：比如表面处理、精度、材料、结构设计点。尽量用“可感知”的描述。</p>
-        </div>
-        <div class="card">
-          <h3>使用与体验：桌面上的存在感</h3>
-          <p>描述一个具体场景：开灯、转动、把玩、摆拍、送礼、放在键盘旁等，强调“情绪价值”。</p>
-        </div>
-        <div class="card">
-          <h3>稀缺与版本：让人愿意立刻行动</h3>
-          <p>Founder / Limited / 特殊徽标 / 编号 / 版本差异 / 交付节奏。让用户明白“现在不买会错过”。</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Gallery -->
-  <section id="gallery">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <h2>细节图集</h2>
-          <p>建议至少 5 张：主视觉、结构细节、材质纹理、尺寸参照、使用场景。</p>
-        </div>
-        <div class="muted" style="font-size:13px">点击图片可放大查看</div>
-      </div>
-
-      <div class="gallery" aria-label="产品图集">
-        <!-- 把 images/g1.jpg ... g5.jpg 换成你的图；无图也能上线 -->
-        <div class="shot s1" data-src="images/g1.jpg">
-          <img src="images/g1.jpg" alt="细节图 1" onerror="this.style.display='none'; this.parentElement.style.minHeight='220px'; this.parentElement.innerHTML+='<div style=&quot;padding:18px;color:var(--muted);font-size:13px&quot;>images/g1.jpg（上传后自动显示）</div>';">
-          <div class="cap">主视觉</div>
-        </div>
-        <div class="shot s2" data-src="images/g2.jpg">
-          <img src="images/g2.jpg" alt="细节图 2" onerror="this.style.display='none'; this.parentElement.innerHTML+='<div style=&quot;padding:18px;color:var(--muted);font-size:13px&quot;>images/g2.jpg</div>';">
-          <div class="cap">结构细节</div>
-        </div>
-        <div class="shot s3" data-src="images/g3.jpg">
-          <img src="images/g3.jpg" alt="细节图 3" onerror="this.style.display='none'; this.parentElement.innerHTML+='<div style=&quot;padding:18px;color:var(--muted);font-size:13px&quot;>images/g3.jpg</div>';">
-          <div class="cap">材质质感</div>
-        </div>
-        <div class="shot s4" data-src="images/g4.jpg">
-          <img src="images/g4.jpg" alt="细节图 4" onerror="this.style.display='none'; this.parentElement.innerHTML+='<div style=&quot;padding:18px;color:var(--muted);font-size:13px&quot;>images/g4.jpg</div>';">
-          <div class="cap">尺寸参照</div>
-        </div>
-        <div class="shot s5" data-src="images/g5.jpg">
-          <img src="images/g5.jpg" alt="细节图 5" onerror="this.style.display='none'; this.parentElement.innerHTML+='<div style=&quot;padding:18px;color:var(--muted);font-size:13px&quot;>images/g5.jpg</div>';">
-          <div class="cap">使用场景</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Specs -->
-  <section id="specs">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <h2>规格参数（精简、可信、可对比）</h2>
-          <p>把用户会问的参数写清楚：尺寸、材质、重量、版本差异、包装、交付周期。</p>
-        </div>
-      </div>
-
-      <div class="grid-2">
-        <div class="card">
-          <h3>基础信息</h3>
-          <div class="specs" style="margin-top:12px">
-            <div class="spec"><span>尺寸</span><strong>XX × XX × XX mm</strong></div>
-            <div class="spec"><span>重量</span><strong>约 XXX g</strong></div>
-            <div class="spec"><span>材质</span><strong>金属 / 树脂 / 复合</strong></div>
-            <div class="spec"><span>工艺</span><strong>SLA / CNC / 喷涂</strong></div>
-          </div>
-        </div>
-
-        <div class="card">
-          <h3>包含内容</h3>
-          <div class="specs" style="margin-top:12px">
-            <div class="spec"><span>包装</span><strong>双开盒 / 抽屉盒（填你的）</strong></div>
-            <div class="spec"><span>配件</span><strong>底座 / 徽章 / 说明卡</strong></div>
-            <div class="spec"><span>版本</span><strong>标准 / Founder / 特别版</strong></div>
-            <div class="spec"><span>交付</span><strong>现货 / 预售 X 天</strong></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Compare -->
-  <section id="compare">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <h2>对比：为什么它不是“普通摆件”</h2>
-          <p>这张表的目的只有一个：让用户愿意为你的溢价买单。</p>
-        </div>
-      </div>
-
-      <div class="compare">
-        <table>
-          <thead>
-            <tr>
-              <th>维度</th>
-              <th>普通同类</th>
-              <th>你的产品</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>细节精度</td>
-              <td class="no">粗略 / 容易“玩具感”</td>
-              <td class="ok">结构比例与边界更克制，细节更干净</td>
-            </tr>
-            <tr>
-              <td>材质质感</td>
-              <td class="no">轻飘 / 塑料感明显</td>
-              <td class="ok">金属质感或类金属表面处理，触感更“实”</td>
-            </tr>
-            <tr>
-              <td>版本稀缺</td>
-              <td class="no">大量铺货、同质化</td>
-              <td class="ok">编号/限定/徽标，具备收藏属性</td>
-            </tr>
-            <tr>
-              <td>包装与仪式感</td>
-              <td class="no">简易包装</td>
-              <td class="ok">开箱体验与品牌表达完整</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section id="faq">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <h2>FAQ</h2>
-          <p>把用户最常见的疑虑提前解决，减少来回沟通成本。</p>
-        </div>
-      </div>
-
-      <div class="faq">
-        <details>
-          <summary>是否支持定制？ <span class="chev">▾</span></summary>
-          <p>建议回答：可定制的范围（颜色/徽章/编号/刻字/版本），以及最小起订与交期。</p>
-        </details>
-        <details>
-          <summary>材质会不会“廉价感”？ <span class="chev">▾</span></summary>
-          <p>建议回答：你如何处理表面（喷涂/电镀/金属件嵌入/透明件），以及你对“塑料感”的控制策略。</p>
-        </details>
-        <details>
-          <summary>交付周期与售后？ <span class="chev">▾</span></summary>
-          <p>建议回答：现货/预售的交付规则，破损补发、质保范围、运输包装策略。</p>
-        </details>
-        <details>
-          <summary>为什么比普通款贵？ <span class="chev">▾</span></summary>
-          <p>建议回答：贵在哪里（工艺/打样/材料/装配/版本稀缺/包装），强调“可验证的成本与体验差异”。</p>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA -->
-  <section id="cta">
-    <div class="wrap">
-      <div class="cta-band">
-        <div>
-          <h2>准备好把它放进你的桌面了吗？</h2>
-          <p>留下联系方式或直接发邮件：我会给你版本与报价、交付周期、以及更多细节图。</p>
-        </div>
-        <div style="display:flex; gap:10px; flex-wrap:wrap">
-          <a class="btn primary" href="mailto:your@email.com?subject=产品咨询&body=你好，我想咨询：">
-            <span class="ic" aria-hidden="true">✉</span> 邮件联系
-          </a>
-          <button class="btn" id="copyEmailBtn" type="button">
-            <span class="ic" aria-hidden="true">⧉</span> 复制邮箱
-          </button>
-          <a class="btn" href="#" target="_blank" rel="noreferrer">
-            <span class="ic" aria-hidden="true">↗</span> 社媒主页
-          </a>
-        </div>
-      </div>
-
-      <footer>
-        <div class="foot">
-          <div>
-            <div style="color:var(--text); font-weight:600">品牌名 Brand</div>
-            <div class="muted" style="margin-top:4px">一句话品牌宣言（可选）</div>
-          </div>
-          <div>
-            <div class="muted">联系：<span id="emailText">your@email.com</span></div>
-            <div class="muted">地区：US / CN / HK（可选）</div>
-          </div>
-          <div class="muted">© <span id="year"></span> All rights reserved.</div>
-        </div>
-      </footer>
-    </div>
-  </section>
-
-  <!-- Lightbox Modal -->
-  <div class="modal" id="modal" aria-hidden="true">
-    <div class="box" role="dialog" aria-modal="true" aria-label="图片预览">
-      <button class="close" id="modalClose" type="button">关闭</button>
-      <img id="modalImg" src="" alt="预览图" />
-    </div>
-  </div>
+    </section>
+  </main>
 
   <script>
-    // ====== helpers ======
-    const $ = (s, el=document) => el.querySelector(s);
-    const $$ = (s, el=document) => Array.from(el.querySelectorAll(s));
+    // Typewriter
+    const text = "Glowing Disk is a collectible kinetic desk object inspired by high-performance brake systems —\\ncreated for car culture enthusiasts and industrial design lovers.";
+    const el = document.getElementById("typeText");
+    let i = 0;
 
-    // ====== year ======
-    $("#year").textContent = new Date().getFullYear();
-
-    // ====== copy link/email ======
-    const EMAIL = "your@email.com"; // 改成你的邮箱
-    $("#emailText").textContent = EMAIL;
-
-    async function copyText(text){
-      try{
-        await navigator.clipboard.writeText(text);
-        toast("已复制");
-      }catch(e){
-        // fallback
-        const ta = document.createElement("textarea");
-        ta.value = text; document.body.appendChild(ta);
-        ta.select(); document.execCommand("copy");
-        document.body.removeChild(ta);
-        toast("已复制");
-      }
+    function tick(){
+      if(i >= text.length) return;
+      const ch = text[i++];
+      el.innerHTML += (ch === "\\n") ? "<br>" : ch.replace(/</g,"&lt;").replace(/>/g,"&gt;");
+      setTimeout(tick, ch === "\\n" ? 280 : 22);
     }
+    // slight delay to feel intentional
+    setTimeout(tick, 450);
 
-    $("#copyLinkBtn").addEventListener("click", () => copyText(location.href));
-    $("#copyEmailBtn").addEventListener("click", () => copyText(EMAIL));
-
-    // ====== toast ======
-    let toastTimer = null;
-    function toast(msg){
-      let t = $("#toast");
-      if(!t){
-        t = document.createElement("div");
-        t.id = "toast";
-        t.style.cssText = `
-          position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%);
-          padding: 10px 12px; border-radius: 14px;
-          background: rgba(15,22,37,.78);
-          border: 1px solid rgba(255,255,255,.18);
-          color: rgba(255,255,255,.92);
-          font-size: 13px; z-index: 99;
-          backdrop-filter: blur(10px);
-          box-shadow: 0 20px 60px rgba(0,0,0,.35);
-        `;
-        document.body.appendChild(t);
-      }
-      t.textContent = msg;
-      t.style.opacity = "1";
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(()=>{ t.style.opacity="0"; }, 1200);
-    }
-
-    // ====== active nav on scroll ======
-    const navLinks = $$(".nav a");
-    const sections = navLinks.map(a => $(a.getAttribute("href"))).filter(Boolean);
-
-    const io = new IntersectionObserver((entries)=>{
-      entries.forEach(ent=>{
-        if(ent.isIntersecting){
-          const id = "#" + ent.target.id;
-          navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === id));
-        }
-      });
-    }, { rootMargin: "-30% 0px -60% 0px", threshold: 0.01 });
-
-    sections.forEach(sec => io.observe(sec));
-
-    // ====== gallery modal ======
-    const modal = $("#modal");
-    const modalImg = $("#modalImg");
-    const closeBtn = $("#modalClose");
-
-    function openModal(src, alt){
-      modalImg.src = src;
-      modalImg.alt = alt || "预览图";
-      modal.classList.add("show");
-      modal.setAttribute("aria-hidden", "false");
-      document.body.style.overflow = "hidden";
-    }
-    function closeModal(){
-      modal.classList.remove("show");
-      modal.setAttribute("aria-hidden", "true");
-      document.body.style.overflow = "";
-      modalImg.src = "";
-    }
-
-    $$(".shot").forEach(card=>{
-      card.addEventListener("click", ()=>{
-        const src = card.getAttribute("data-src");
-        const img = $("img", card);
-        if(!src) return;
-        // 如果图片没上传（onerror），img 可能被替换掉；仍可尝试打开
-        openModal(src, img ? img.alt : "预览图");
-      });
-    });
-
-    closeBtn.addEventListener("click", closeModal);
-    modal.addEventListener("click", (e)=>{ if(e.target === modal) closeModal(); });
-    window.addEventListener("keydown", (e)=>{ if(e.key === "Escape") closeModal(); });
+    // Hide scroll hint after user scrolls a bit
+    const hint = document.querySelector(".hint");
+    window.addEventListener("scroll", () => {
+      if(window.scrollY > 40) hint.style.display = "none";
+    }, {passive:true});
   </script>
 </body>
 </html>
